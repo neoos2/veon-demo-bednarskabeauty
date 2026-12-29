@@ -1,0 +1,15 @@
+---
+// A price line like the menu of a good place: name left, price right, the whole line books the service in Cleverbox.
+import { links } from "../data/site";
+import Icon from "./Icon.astro";
+interface Props { name: string; price: string; }
+const { name, price } = Astro.props;
+---
+<li class="price-row">
+  <a class="price-row__link" href={links.booking} target="_blank" rel="noopener" data-rec="R-102, SE-R003">
+    <span class="price-row__name">{name}</span>
+    <span class="price-row__cta" aria-hidden="true"><span class="price-row__cta-text">Записатися</span><Icon name="arrow" size={16} /></span>
+    <span class="price-row__price">{price}</span>
+    <span class="visually-hidden">— записатися онлайн (відкриється в новій вкладці)</span>
+  </a>
+</li>

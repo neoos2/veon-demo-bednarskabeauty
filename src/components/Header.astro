@@ -1,0 +1,26 @@
+---
+import { links, nav } from "../data/site";
+import Icon from "./Icon.astro";
+---
+<header class="site-header" data-header>
+  <span class="site-header__bg" aria-hidden="true"></span>
+  <div class="site-header__inner container">
+    <a class="wordmark" href="#hero" aria-label="Bednarska Beauty Center — на початок сторінки">Bednarska <span>Beauty Center</span></a>
+    <nav class="site-nav" id="site-nav" aria-label="Розділи сторінки">
+      <ul class="site-nav__list">
+        {nav.map((n) => <li><a class="site-nav__link" href={n.href}>{n.label}</a></li>)}
+      </ul>
+      <div class="site-nav__extra">
+        <a class="site-nav__phone" href={links.phoneHref}><span class="label-muted">Тел.:</span> {links.phoneText}</a>
+        <a class="site-nav__direct" href={links.direct} target="_blank" rel="noopener" data-rec="MA-R002"><Icon name="direct" size={18} /> Написати в Direct</a>
+      </div>
+    </nav>
+    <a class="site-header__phone" href={links.phoneHref}><span class="label-muted">Тел.:</span> {links.phoneText}</a>
+    <a class="btn btn--accent btn--sm site-header__book" href={links.booking} target="_blank" rel="noopener" data-rec="R-102">Записатися</a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav" data-menu-toggle>
+      <span class="menu-toggle__open"><Icon name="menu" size={24} /></span>
+      <span class="menu-toggle__close"><Icon name="close" size={24} /></span>
+      <span class="visually-hidden">Меню</span>
+    </button>
+  </div>
+</header>

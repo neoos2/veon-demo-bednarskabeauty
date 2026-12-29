@@ -1,0 +1,39 @@
+---
+import { links } from "../data/site";
+import FutureLink from "./FutureLink.astro";
+const note = "Розділ у розробці";
+---
+<footer class="site-footer">
+  <div class="container site-footer__inner">
+    <div class="site-footer__brand">
+      <a class="wordmark wordmark--footer" href="#hero">Bednarska <span>Beauty Center</span></a>
+      <p class="site-footer__slogan">Твій центр краси в центрі Львова</p>
+    </div>
+    <nav class="site-footer__col" aria-label="Інші розділи">
+      <p class="eyebrow eyebrow--dark">Розділи</p>
+      <ul class="site-footer__list">
+        <li><FutureLink note={note}>Повний прайс</FutureLink></li>
+        <li><FutureLink note={note}>Команда</FutureLink></li>
+        <li><FutureLink note={note}>Усі курси</FutureLink></li>
+        <li><FutureLink note={note}>Увесь магазин</FutureLink></li>
+        <li><FutureLink note={note}>Блог</FutureLink></li>
+        <li><FutureLink note={note}>Про нас</FutureLink></li>
+      </ul>
+    </nav>
+    <div class="site-footer__col">
+      <p class="eyebrow eyebrow--dark">Зв’язок</p>
+      <ul class="site-footer__list">
+        <li><a href={links.instagram} target="_blank" rel="noopener">Instagram</a></li>
+        <li><a href={links.facebook} target="_blank" rel="noopener">Facebook</a></li>
+        <li><a href={`mailto:${links.email}`}>{links.email}</a></li>
+      </ul>
+    </div>
+    <div class="site-footer__legal">
+      <p>© Bednarska Beauty Center</p>
+      <ul class="site-footer__legal-links">
+        <li><FutureLink note={note}>Політика конфіденційності</FutureLink></li>
+        <li><FutureLink note={note}>Оферта</FutureLink></li>
+      </ul>
+    </div>
+  </div>
+</footer>

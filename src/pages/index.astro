@@ -1,0 +1,260 @@
+---
+// Homepage of Bednarska Beauty Center — design/concept.md («дзеркало з підсвіткою»).
+import Base from "../layouts/Base.astro";
+import Section from "../components/Section.astro";
+import FutureLink from "../components/FutureLink.astro";
+import Header from "../components/Header.astro";
+import ActionBar from "../components/ActionBar.astro";
+import Footer from "../components/Footer.astro";
+import Frame from "../components/Frame.astro";
+import PriceRow from "../components/PriceRow.astro";
+import Icon from "../components/Icon.astro";
+import { links, priceGroups, express, reviews, weddingPrices, coursesPro, coursesSelf, products } from "../data/site";
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+
+const note = "Розділ у розробці";
+const title = "Центр краси в центрі Львова — Bednarska Beauty Center, вул. Матейка, 6";
+const description = "Перукарські послуги, манікюр і педикюр, візаж, брови й вії, перманентний макіяж, косметологія і масаж у Premier Hotel Dnister. Ціни на сайті, онлайн-запис.";
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BeautySalon",
+  name: "Bednarska Beauty Center",
+  telephone: "+380679009707",
+  email: links.email,
+  address: { "@type": "PostalAddress", streetAddress: "вул. Матейка, 6 (Premier Hotel Dnister, 1-й поверх)", addressLocality: "Львів", addressCountry: "UA" },
+  openingHoursSpecification: [
+    { "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"], opens: "10:00", closes: "19:00" },
+    { "@type": "OpeningHoursSpecification", dayOfWeek: "Sunday", opens: "10:00", closes: "17:00" },
+  ],
+  sameAs: [links.instagram, links.facebook],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" data-rec="SE-R002, S-R012" set:html={JSON.stringify(jsonLd)} />
+  <Header slot="header" />
+
+  <!-- 1. Hero: the mirror -->
+  <Section id="hero" class="hero surface-wall">
+    <div class="container hero__grid">
+      <div class="hero__text">
+        <h1 class="hero__title" data-rec="SE-R001">Твій центр краси в центрі Львова</h1>
+        <p class="hero__lead">Усі майстри в одному місці: волосся, манікюр і педикюр, візаж, брови й вії, перманентний макіяж, косметологія, масаж тіла.</p>
+        <div class="hero__actions" data-hero-actions>
+          <a class="btn btn--accent btn--wide" href={links.booking} target="_blank" rel="noopener" data-rec="R-102, GA-R002, MA-R002, S-R010">Записатися онлайн <Icon name="arrow" size={18} /></a>
+          <div class="hero__secondary">
+            <a class="btn btn--ghost-light" href={links.phoneHref}><Icon name="phone" size={18} /> <span><span class="label-muted">Тел.:</span> {links.phoneText}</span></a>
+            <a class="btn btn--ghost-light" href={links.direct} target="_blank" rel="noopener" data-rec="MA-R002"><Icon name="direct" size={18} /> Написати в Direct</a>
+          </div>
+        </div>
+        <div class="hero__meta">
+          <p class="hero__hours"><span>Пн–Сб 10:00–19:00</span> <span aria-hidden="true">·</span> <span>Нд 10:00–17:00</span></p>
+          <p class="hero__address"><Icon name="pin" size={16} /> вул. Матейка, 6 · Premier Hotel Dnister, 1-й поверх</p>
+        </div>
+      </div>
+      <div class="hero__mirror">
+        <img class="hero__monogram" src={B + "img/monogram-light.webp"} width="128" height="128" alt="" aria-hidden="true" />
+        <Frame img="hero-portrait" widths={[480, 720, 1000]} w={3} h={4} eager sizes="(min-width: 900px) 42vw, 92vw"
+          alt="Чорно-білий портрет двох моделей з гладкими зібраними зачісками і макіяжем у стилі nude" class="frame--hero" />
+      </div>
+    </div>
+  </Section>
+
+  <!-- 2. Services and prices -->
+  <Section id="services" class="services surface-light" rec="R-102">
+    <div class="container services__grid">
+      <div class="services__aside">
+        <div class="services__sticky" data-reveal>
+          <h2 class="h2">Послуги і ціни</h2>
+          <p class="muted">Ціни — від. Точна вартість залежить від складності й довжини волосся — майстер назве її під час запису.</p>
+          <a class="btn btn--dark" href={links.booking} target="_blank" rel="noopener" data-rec="R-102">Записатися онлайн <Icon name="arrow" size={18} /></a>
+        </div>
+      </div>
+      <div class="services__list">
+        {priceGroups.map((g, i) => (
+          <div class="price-group" data-reveal style={`--reveal-delay:${Math.min(i, 2) * 60}ms`}>
+            <h3 class="price-group__title" data-n={`0${i + 1}`}>{g.title}</h3>
+            <ul class="price-list">
+              {g.items.map((it) => <PriceRow name={it.name} price={it.price} />)}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="container">
+      <div class="express surface-powder" data-reveal>
+        <div class="express__head">
+          <h3 class="express__title">Експрес-послуги — коли час обмежений</h3>
+          <p class="muted">Ми цінуємо ваш час: дві послуги за один візит.</p>
+        </div>
+        <ul class="express__list">
+          {express.map((e) => <li>{e}</li>)}
+        </ul>
+        <FutureLink note={note} class="text-link">Повний прайс</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 3. Space -->
+  <Section id="space" class="space surface-wall">
+    <div class="container space__grid">
+      <div class="space__main" data-reveal>
+        <Frame img="space-mirrors" widths={[600, 900, 1300]} w={1750} h={1753} sizes="(min-width: 900px) 52vw, 92vw"
+          alt="Зал центру: ряд високих дзеркал з підсвіткою по периметру, білі крісла і чорна стіна з монограмою B" />
+      </div>
+      <div class="space__text">
+        <div data-reveal>
+          <h2 class="h2">Простір, у який хочеться повертатися</h2>
+          <p class="lead-on-dark">Більше 100 м² затишного beauty-простору в центрі Львова, на першому поверсі Premier Hotel Dnister.</p>
+          <p class="muted-on-dark">Поруч — паркувальний майданчик, ресторан і магазин косметики.</p>
+        </div>
+        <figure class="space__hotel" data-reveal>
+          <Frame img="space-hotel" widths={[400]} w={4} h={5} sizes="(min-width: 900px) 18vw, 50vw"
+            alt="Будівля готелю «Дністер» з вивіскою і паркувальним майданчиком перед входом" />
+          <figcaption>Premier Hotel Dnister, вул. Матейка, 6</figcaption>
+        </figure>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 4. Reviews -->
+  <Section id="reviews" class="reviews surface-light" rec="S-R011">
+    <div class="container">
+      <div class="reviews__head" data-reveal>
+        <h2 class="h2">Що кажуть клієнти</h2>
+      </div>
+    </div>
+    <div class="reviews__track" tabindex="0" role="region" aria-label="Відгуки клієнтів, прокрутка вбік" data-reveal>
+      {reviews.map((r, i) => (
+        <figure class="review" data-n={`0${i + 1}`}>
+          <blockquote class="review__text"><p>«{r.text}»</p></blockquote>
+          <figcaption class="review__author">{r.author}</figcaption>
+        </figure>
+      ))}
+    </div>
+    <div class="container">
+      <p class="reviews__source muted">Відгуки клієнтів з сайту центру</p>
+    </div>
+  </Section>
+
+  <!-- 5. Wedding -->
+  <Section id="occasion" class="occasion surface-powder" rec="R-102">
+    <div class="container occasion__grid">
+      <div class="occasion__media" data-reveal>
+        <Frame img="occasion-bride" widths={[480, 640]} w={4} h={5} tone="light" sizes="(min-width: 900px) 36vw, 92vw"
+          alt="Наречена в білому халаті усміхається, поки візажистка наносить макіяж пензлем, поруч перукарка поправляє зачіску" />
+      </div>
+      <div class="occasion__text">
+        <div data-reveal>
+          <h2 class="h2">Ваш особливий день</h2>
+          <p class="lead">Ви можете покластися на нас у свій особливий день. Макіяж і зачіску можна робити у 4 руки — два майстри працюють одночасно.</p>
+        </div>
+        <ul class="price-list price-list--compact" data-reveal>
+          {weddingPrices.map((it) => <PriceRow name={it.name} price={it.price} />)}
+        </ul>
+        <figure class="occasion__quote" data-reveal>
+          <blockquote><p>«Робила тут зачіску і макіяж на своє весілля. Задоволена на 100 %… Макіяж тримався ще 2 дні, важко було змити) Зачіска теж витримала все весілля)»</p></blockquote>
+          <figcaption>Оля Віровець</figcaption>
+        </figure>
+        <div class="btn-row">
+          <a class="btn btn--dark" href={links.booking} target="_blank" rel="noopener" data-rec="R-102">Записатися на пробу</a>
+          <a class="btn btn--ghost-dark" href={links.direct} target="_blank" rel="noopener" data-rec="MA-R002"><Icon name="direct" size={18} /> Написати в Direct</a>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 6. Courses -->
+  <Section id="courses" class="courses surface-wall">
+    <div class="container">
+      <div class="courses__head" data-reveal>
+        <h2 class="h2">Навчальний центр Bednarska</h2>
+        <p class="lead-on-dark">Професійні курси для візажистів, бровистів і ламімейкерів та заняття для себе. Групи до 5 осіб, косметику й матеріали на час навчання надає центр, авторський диплом.</p>
+      </div>
+      <div class="courses__grid">
+        <figure class="courses__founder" data-reveal>
+          <Frame img="courses-founder" widths={[480, 760, 1000]} w={4} h={5} sizes="(min-width: 900px) 34vw, 92vw"
+            alt="Портрет Людмили Беднарської — темне волосся, чорний жакет, темний фон" />
+          <figcaption>Людмила Беднарська, засновниця, візажистка і майстриня перманентного макіяжу</figcaption>
+        </figure>
+        <div class="courses__lists">
+          <div class="course-block" data-reveal>
+            <h3 class="course-block__title">Для професіоналів</h3>
+            <ul class="course-list">
+              {coursesPro.map((c) => <li class="course-list__item"><span>{c}</span></li>)}
+            </ul>
+            <p class="muted-on-dark course-block__note">Програму, тривалість і вартість уточнюйте в Direct або за телефоном.</p>
+          </div>
+          <div class="course-block" data-reveal>
+            <h3 class="course-block__title">Для себе</h3>
+            <ul class="course-list">
+              {coursesSelf.map((c) => (
+                <li class="course-list__item course-list__item--priced">
+                  <span>{c.name}<small>{c.note}</small></span>
+                  <span class="course-list__price">{c.price}</span>
+                </li>
+              ))}
+            </ul>
+          </div>
+          <div class="btn-row">
+            <a class="btn btn--accent" href={links.direct} target="_blank" rel="noopener"><Icon name="direct" size={18} /> Запитати в Direct</a>
+            <a class="btn btn--ghost-light" href={links.phoneHref}><Icon name="phone" size={18} /> <span><span class="label-muted">Тел.:</span> {links.phoneText}</span></a>
+          </div>
+          <FutureLink note={note} class="text-link text-link--light">Усі курси</FutureLink>
+        </div>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 7. Shop teaser -->
+  <Section id="shop" class="shop surface-powder">
+    <div class="container">
+      <div class="shop__head" data-reveal>
+        <div>
+          <h2 class="h2">Крамничка косметики</h2>
+        </div>
+        <p class="lead">Косметика, яку обрали наші візажисти: Charlotte Tilbury, Make-Up Atelier Paris, SINART, Anna Lotan, Jane Iredale.</p>
+      </div>
+      <ul class="shop__grid" data-reveal tabindex="0" aria-label="Товари крамнички">
+        {products.map((p) => (
+          <li class="product">
+            <Frame img={p.img} widths={p.img === "shop-wand" ? [400, 500] : [400, 600]} w={4} h={5} tone="dark" sizes="(min-width: 900px) 28vw, (min-width: 600px) 45vw, 88vw" alt={p.alt} class="frame--product" />
+            <h3 class="product__name">{p.name}</h3>
+            <p class="product__price">{p.price}</p>
+          </li>
+        ))}
+      </ul>
+      <div class="shop__foot">
+        <p class="muted">Про наявність — у центрі або в Direct.</p>
+        <a class="btn btn--ghost-dark" href={links.direct} target="_blank" rel="noopener"><Icon name="direct" size={18} /> Запитати в Direct</a>
+        <FutureLink note={note} class="text-link">Увесь магазин</FutureLink>
+      </div>
+    </div>
+  </Section>
+
+  <!-- 8. Visit -->
+  <Section id="visit" class="visit surface-wall" rec="R-102">
+    <div class="container visit__grid">
+      <div class="visit__address" data-reveal data-rec="SE-R004">
+        <h2 class="h2">Як нас знайти</h2>
+        <p class="visit__big">вул. Матейка, 6<br /><span>Premier Hotel Dnister, 1-й поверх</span></p>
+        <a class="text-link text-link--light" href={links.map} target="_blank" rel="noopener"><Icon name="pin" size={18} /> Відкрити на мапі</a>
+      </div>
+      <div class="visit__info" data-reveal data-rec="SE-R004">
+        <dl class="hours">
+          <div><dt>Понеділок–субота</dt><dd>10:00–19:00</dd></div>
+          <div><dt>Неділя</dt><dd>10:00–17:00</dd></div>
+        </dl>
+        <ul class="contact-list">
+          <li><a href={links.phoneHref}><Icon name="phone" /> <span><span class="label-muted">Тел.:</span> {links.phoneText}</span></a></li>
+          <li><a href={`mailto:${links.email}`}><Icon name="mail" /> <span>{links.email}</span></a></li>
+          <li><a href={links.instagram} target="_blank" rel="noopener"><Icon name="instagram" /> <span>Instagram · beauty.center.lviv</span></a></li>
+          <li><a href={links.facebook} target="_blank" rel="noopener"><Icon name="facebook" /> <span>Facebook</span></a></li>
+        </ul>
+        <a class="btn btn--accent btn--wide" href={links.booking} target="_blank" rel="noopener" data-rec="R-102">Записатися онлайн <Icon name="arrow" size={18} /></a>
+      </div>
+    </div>
+  </Section>
+
+  <Footer slot="footer" />
+  <ActionBar slot="footer" />
+</Base>

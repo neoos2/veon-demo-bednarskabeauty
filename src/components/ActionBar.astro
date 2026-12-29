@@ -1,0 +1,10 @@
+---
+// Phone only: a built-in bottom bar instead of the floating round widget of the current site.
+import { links } from "../data/site";
+import Icon from "./Icon.astro";
+---
+<div class="action-bar" data-action-bar>
+  <a class="action-bar__book" href={links.booking} target="_blank" rel="noopener" data-rec="R-102">Записатися<span class="action-bar__more"> онлайн</span> <Icon name="arrow" size={18} /></a>
+  <a class="action-bar__icon" href={links.phoneHref} aria-label={`Тел.: ${links.phoneText}`}><Icon name="phone" size={20} /><span aria-hidden="true">Тел.:</span></a>
+  <a class="action-bar__icon" href={links.direct} target="_blank" rel="noopener" aria-label="Написати в Instagram Direct"><Icon name="direct" size={20} /><span aria-hidden="true">Direct</span></a>
+</div>

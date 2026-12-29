@@ -1,0 +1,26 @@
+---
+// Signature of the concept: a picture inside a "mirror" — a thin line of light inset from the edge.
+// The four lines are separate spans so they can "light up" from the corners (transform only).
+interface Props {
+  img: string;            // base name in public/img, e.g. "hero-portrait"
+  widths: number[];
+  w: number; h: number;   // intrinsic ratio of the crop
+  alt: string;
+  sizes: string;
+  eager?: boolean;
+  tone?: "light" | "dark"; // colour of the line: light on the wall, dark on light surfaces
+  class?: string;
+}
+const { img, widths, w, h, alt, sizes, eager = false, tone = "light", class: cls } = Astro.props;
+const B = import.meta.env.BASE_URL.endsWith("/") ? import.meta.env.BASE_URL : import.meta.env.BASE_URL + "/";
+const srcset = widths.map((x) => `${B}img/${img}-${x}.webp ${x}w`).join(", ");
+const fallback = `${B}img/${img}-${widths[Math.min(1, widths.length - 1)]}.webp`;
+---
+<div class:list={["frame", `frame--${tone}`, cls]} style={`aspect-ratio:${w}/${h}`}>
+  <img src={fallback} srcset={srcset} sizes={sizes} width={w} height={h} alt={alt}
+    loading={eager ? "eager" : "lazy"} decoding={eager ? "sync" : "async"} fetchpriority={eager ? "high" : "auto"} />
+  <span class="frame__line frame__line--t" aria-hidden="true"></span>
+  <span class="frame__line frame__line--r" aria-hidden="true"></span>
+  <span class="frame__line frame__line--b" aria-hidden="true"></span>
+  <span class="frame__line frame__line--l" aria-hidden="true"></span>
+</div>
